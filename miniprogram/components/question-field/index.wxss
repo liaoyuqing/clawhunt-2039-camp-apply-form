@@ -1,0 +1,149 @@
+.qf {
+  padding: 28rpx 30rpx 24rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  border: 2rpx solid #e8eeee;
+  margin-bottom: 20rpx;
+}
+
+.qf--error {
+  border-color: #d54941;
+  background: #fffafa;
+}
+
+.qf__head {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.qf__ordinal {
+  font-size: 26rpx;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.qf__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1f21;
+  flex: 1;
+}
+
+.qf__req {
+  color: #d54941;
+  font-size: 28rpx;
+  margin-left: 4rpx;
+}
+
+.qf__tag {
+  font-size: 20rpx;
+  color: #7b878b;
+  background: #f2f5f5;
+  border-radius: 8rpx;
+  padding: 2rpx 10rpx;
+}
+
+.qf__help {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #7b878b;
+  line-height: 1.5;
+}
+
+.qf__control {
+  margin-top: 14rpx;
+}
+
+.qf__counter,
+.qf__hint {
+  margin-top: 6rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: #8a9497;
+}
+
+.qf__date {
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 20rpx;
+  background: #f5f8f8;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #1a1f21;
+}
+
+.qf__date--empty {
+  color: #a8b2b4;
+}
+
+.qf__files {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.qf__file {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 16rpx 18rpx;
+  background: #f6f9f9;
+  border-radius: 12rpx;
+}
+
+.qf__file-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.qf__file-name {
+  display: block;
+  font-size: 26rpx;
+  color: #1a1f21;
+  word-break: break-all;
+}
+
+.qf__file-meta {
+  display: block;
+  font-size: 22rpx;
+  color: #8a9497;
+  margin-top: 4rpx;
+}
+
+.qf__file-progress {
+  margin-top: 8rpx;
+}
+
+.qf__file-status {
+  font-size: 22rpx;
+  color: #0f766e;
+}
+
+.qf__file-status--failed {
+  color: #d54941;
+}
+
+.qf__file-rule {
+  font-size: 22rpx;
+  color: #8a9497;
+  margin-bottom: 12rpx;
+}
+
+.qf__reject {
+  margin-top: 12rpx;
+  padding: 12rpx 16rpx;
+  background: #fff4e5;
+  border-radius: 10rpx;
+  color: #a85b00;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.qf__error {
+  margin-top: 10rpx;
+  color: #d54941;
+  font-size: 24rpx;
+}

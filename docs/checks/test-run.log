@@ -1,0 +1,130 @@
+﻿
+ RUN  v3.2.7 E:/AI接单/Clawhunt/delivery/work/2039/repo
+
+ ✓ tests/progress.spec.ts > resolveStages > 固定 5 个阶段且顺序与文案符合需求 2ms
+ ✓ tests/progress.spec.ts > resolveStages > 提交后停在初审中，后续阶段待处理 0ms
+ ✓ tests/progress.spec.ts > resolveStages > 按状态推进到面试与录取 0ms
+ ✓ tests/progress.spec.ts > resolveStages > 未录取走终态分支 0ms
+ ✓ tests/progress.spec.ts > resolveStages > 结果页主标题与需求文案一致 0ms
+ ✓ tests/file-policy.spec.ts > inferExtension > 大小写归一化并去掉路径 1ms
+ ✓ tests/file-policy.spec.ts > formatSize > 按 MB / KB / B 展示 0ms
+ ✓ tests/file-policy.spec.ts > checkFileCandidate > 25MB 的 pdf 被判定超出大小并给出实测值 1ms
+ ✓ tests/file-policy.spec.ts > checkFileCandidate > 恰好 20MB 允许通过，超过 1 字节则拒绝 0ms
+ ✓ tests/file-policy.spec.ts > checkFileCandidate > 非白名单扩展名被拒绝 0ms
+ ✓ tests/file-policy.spec.ts > checkFileCandidate > 已满 5 个时继续添加被拒绝 0ms
+ ✓ tests/file-policy.spec.ts > checkFileCandidate > 同名同大小的重复文件被拒绝 0ms
+ ✓ tests/file-policy.spec.ts > checkFileCandidate > 空文件被拒绝 0ms
+ ✓ tests/dev-params.spec.ts > parseDevOptions > 空查询返回全部关闭的默认值 2ms
+ ✓ tests/dev-params.spec.ts > parseDevOptions > 逗号分隔的多个入口可以组合 0ms
+ ✓ tests/dev-params.spec.ts > parseDevOptions > fill 只接受 partial 与 full 0ms
+ ✓ tests/dev-params.spec.ts > parseDevOptions > files 只接受 oversize，其余忽略 0ms
+ ✓ tests/dev-params.spec.ts > parseDevOptions > scroll 拒绝非数字与负数 0ms
+ ✓ tests/dev-params.spec.ts > parseDevOptions > 未知 token 与空白不影响其它入口 0ms
+ ✓ tests/dev-params.spec.ts > parseDevOptions > 兼容早期单参数写法 0ms
+ ✓ tests/dev-params.spec.ts > parseDevOptions > expired 与 scenario 都能切换模板场景 0ms
+ ✓ tests/dev-params.spec.ts > parseDevOptions > dev 与单参数同时出现时单参数覆盖同名项 0ms
+ ✓ tests/deadline.spec.ts > isExpired > 到达截止时刻即视为已截止（含边界） 2ms
+ ✓ tests/deadline.spec.ts > isExpired > 非法截止时间不判为已截止 0ms
+ ✓ tests/deadline.spec.ts > formatDateTime > 按东八区展示，不受运行环境时区影响 3ms
+ ✓ tests/deadline.spec.ts > countdown > 按天/小时/分钟拆分剩余时间 1ms
+ ✓ tests/deadline.spec.ts > countdown > 不足一天时展示小时与分钟 0ms
+ ✓ tests/deadline.spec.ts > countdown > 截止后返回申请已截止文案 0ms
+ ✓ tests/deadline.spec.ts > 东八区日期辅助 > cstDateOnly 跨日按东八区计算 0ms
+ ✓ tests/deadline.spec.ts > 东八区日期辅助 > cstDeadline 生成东八区 18:00 的 UTC 表示 1ms
+ ✓ tests/autosave.spec.ts > createAutosave > 默认间隔为 30 秒 4ms
+ ✓ tests/autosave.spec.ts > createAutosave > 无改动时定时器不落盘，有改动后每 30 秒落盘一次 4ms
+ ✓ tests/autosave.spec.ts > createAutosave > 切页时无条件保存一次 1ms
+ ✓ tests/autosave.spec.ts > createAutosave > stop 之后定时器不再触发 1ms
+ ✓ tests/autosave.spec.ts > createAutosave > 重复 start 不会叠加多个定时器 1ms
+ ✓ tests/evidence-lib.spec.ts > parseStates > 解析合法台账并忽略注释与空行 4ms
+ ✓ tests/evidence-lib.spec.ts > parseStates > 字段数不足时报错（反向对照） 1ms
+ ✓ tests/evidence-lib.spec.ts > parseStates > 期望值与实测值不一致时报错（反向对照） 0ms
+ ✓ tests/evidence-lib.spec.ts > parseStates > 非法 AC 编号时报错（反向对照） 0ms
+ ✓ tests/evidence-lib.spec.ts > 真实台账 > 仓库内的 ac-states.log 全部合法且证据文件齐全 9ms
+ ✓ tests/evidence-lib.spec.ts > 真实台账 > 证据文件缺失会被点名（反向对照） 0ms
+ ✓ tests/evidence-lib.spec.ts > checkCoverage > 缺必需状态项或缺题型截图时报错（反向对照） 1ms
+ ✓ tests/evidence-lib.spec.ts > countTestCases / checkCounts > 台账记录的用例数与仓库真实用例数一致 4ms
+ ✓ tests/evidence-lib.spec.ts > countTestCases / checkCounts > 台账写的用例数与实测不一致时报错（反向对照） 0ms
+ ✓ tests/evidence-lib.spec.ts > scanForbidden > 命中禁词时返回命中项（反向对照） 0ms
+ ✓ tests/evidence-lib.spec.ts > scanForbidden > 正常代码不命中禁词 0ms
+ ✓ tests/view-model.spec.ts > buildFieldViews > 按模板顺序渲染全部字段并带题型标签 4ms
+ ✓ tests/view-model.spec.ts > buildFieldViews > 多行文本给出字数计数，未填写时为 0/上限 1ms
+ ✓ tests/view-model.spec.ts > buildFieldViews > 多选与附件分别投影为 selections / files 3ms
+ ✓ tests/view-model.spec.ts > buildFieldViews > 错误文案按题目挂载，只读态下发 disabled 0ms
+ ✓ tests/view-model.spec.ts > buildErrorMap > 同一题只保留第一条错误 0ms
+ ✓ tests/validate.spec.ts > 基础判定 > 空白判定覆盖字符串、数组与空值 2ms
+ ✓ tests/validate.spec.ts > 基础判定 > 数字字面量判定拒绝非数字串 1ms
+ ✓ tests/validate.spec.ts > 基础判定 > 日期校验拒绝不存在的日历日 3ms
+ ✓ tests/validate.spec.ts > validateQuestion 必填提示 > 各题型必填缺失给出可读提示 2ms
+ ✓ tests/validate.spec.ts > validateQuestion 必填提示 > 非必填题为空不报错 0ms
+ ✓ tests/validate.spec.ts > validateQuestion 题型规则 > 文本超过 maxLength 报错并给出当前字数 0ms
+ ✓ tests/validate.spec.ts > validateQuestion 题型规则 > 单选值不在选项内视为选项已更新 0ms
+ ✓ tests/validate.spec.ts > validateQuestion 题型规则 > 多选超过 maxSelect 报错 0ms
+ ✓ tests/validate.spec.ts > validateQuestion 题型规则 > 数字非数字与越界分别报错 0ms
+ ✓ tests/validate.spec.ts > validateQuestion 题型规则 > 日期非法与越界分别报错 0ms
+ ✓ tests/validate.spec.ts > validateQuestion 题型规则 > 附件里含超限文件时校验不通过 1ms
+ ✓ tests/validate.spec.ts > validateAnswers 汇总 > 全部填写通过，errors 为空 0ms
+ ✓ tests/validate.spec.ts > validateAnswers 汇总 > firstErrorId 取模板顺序中的第一项 0ms
+ ✓ tests/validate.spec.ts > validateAnswers 汇总 > 空表单时每道必填题都产生一条错误 0ms
+ ✓ tests/validate.spec.ts > validateAnswers 汇总 > 模板里没有的答案不影响校验 0ms
+ ✓ tests/reducer.spec.ts > createAnswers > 按题型给出空值 4ms
+ ✓ tests/reducer.spec.ts > setAnswer 不可变 > 返回新对象且不改动原对象 1ms
+ ✓ tests/reducer.spec.ts > setAnswer 不可变 > cloneAnswers 复制数组值而非共享引用 0ms
+ ✓ tests/reducer.spec.ts > normalizeTextInput > 超过 maxLength 截断 2ms
+ ✓ tests/reducer.spec.ts > normalizeMultiSelection > 过滤未知选项、去重并按 maxSelect 截断 1ms
+ ✓ tests/reducer.spec.ts > normalizeMultiSelection > toggleMultiSelection 支持选中与取消 0ms
+ ✓ tests/reducer.spec.ts > addPickedFiles > 合法文件进入答案并标记上传中 2ms
+ ✓ tests/reducer.spec.ts > addPickedFiles > 25MB 文件被拒绝且不进入答案（不上传） 0ms
+ ✓ tests/reducer.spec.ts > addPickedFiles > 批量选择时逐个判定，只保留合法文件 0ms
+ ✓ tests/reducer.spec.ts > addPickedFiles > 已有 5 个文件时第 6 个被拒绝 0ms
+ ✓ tests/reducer.spec.ts > 文件进度与删除 > 进度到 100 时状态变为已上传 1ms
+ ✓ tests/reducer.spec.ts > 文件进度与删除 > 按 id 删除文件 1ms
+ ✓ tests/reducer.spec.ts > 填写进度 > answeredCount 与 completionRatio 反映真实填写数 0ms
+ ✓ tests/draft.spec.ts > 草稿序列化与恢复 > 保存后能原样恢复多选与附件 4ms
+ ✓ tests/draft.spec.ts > 草稿序列化与恢复 > 没有草稿时返回空表单 0ms
+ ✓ tests/draft.spec.ts > 草稿序列化与恢复 > 坏 JSON 与不支持的 schema 都回落到空表单 0ms
+ ✓ tests/draft.spec.ts > 草稿序列化与恢复 > 其它模板的草稿被忽略 0ms
+ ✓ tests/draft.spec.ts > 题型配置变更后的容错 > 模板删除题目时旧答案被丢弃 1ms
+ ✓ tests/draft.spec.ts > 题型配置变更后的容错 > 模板新增题目时补空值 1ms
+ ✓ tests/draft.spec.ts > 题型配置变更后的容错 > 单选改多选时把旧值转成单元素数组 1ms
+ ✓ tests/draft.spec.ts > 题型配置变更后的容错 > 多选改单选时取第一个有效选项 1ms
+ ✓ tests/draft.spec.ts > 题型配置变更后的容错 > 选项被删除后旧选中值失效并回落空值 0ms
+ ✓ tests/draft.spec.ts > 题型配置变更后的容错 > 多选里失效的选项被过滤，保留仍有效的 0ms
+ ✓ tests/draft.spec.ts > 题型配置变更后的容错 > 文本题 maxLength 变小时旧值被截断 0ms
+ ✓ tests/draft.spec.ts > 题型配置变更后的容错 > 附件题规则收紧后不合规文件被丢弃 1ms
+ ✓ tests/draft.spec.ts > 题型配置变更后的容错 > 单题值类型异常不影响其它题目恢复 1ms
+ ✓ tests/template.spec.ts > normalizeTemplate > 覆盖需求要求的 5 种题型 7ms
+ ✓ tests/template.spec.ts > normalizeTemplate > 文本题缺省 maxLength 为 60，多行文本为 500 1ms
+ ✓ tests/template.spec.ts > normalizeTemplate > 附件题缺省规则为 20MB / 5 个 / pdf jpg png pptx 3ms
+ ✓ tests/template.spec.ts > normalizeTemplate > 多选题 maxSelect 缺省等于选项个数，且选项缺省 label 回落为 value 1ms
+ ✓ tests/template.spec.ts > normalizeTemplate > 未知题型抛 TemplateSchemaError 并带字段路径 3ms
+ ✓ tests/template.spec.ts > normalizeTemplate > 题目 id 重复抛错 4ms
+ ✓ tests/template.spec.ts > normalizeTemplate > 截止时间不是 ISO 时间抛错 1ms
+ ✓ tests/template.spec.ts > normalizeTemplate > 题目为空抛错 2ms
+ ✓ tests/template.spec.ts > normalizeTemplate > 选项值重复抛错 1ms
+ ✓ tests/template.spec.ts > normalizeTemplate > 数字题 min 大于 max 抛错 1ms
+ ✓ tests/template.spec.ts > normalizeTemplate > 日期题 minDate 晚于 maxDate 抛错 0ms
+ ✓ tests/template.spec.ts > normalizeTemplate > multi 的 maxSelect 大于选项个数时抛错 1ms
+ ✓ tests/http.spec.ts > joinUrl > 拼接时去掉重复斜杠 2ms
+ ✓ tests/http.spec.ts > createHttpApi 契约 > GET /template 带上 scenario 并规范化返回 5ms
+ ✓ tests/http.spec.ts > createHttpApi 契约 > 无 scenario 时不带查询串 1ms
+ ✓ tests/http.spec.ts > createHttpApi 契约 > PUT /draft 提交草稿体并回传服务端时间 1ms
+ ✓ tests/http.spec.ts > createHttpApi 契约 > 服务端未回时间时回落到本地时间 0ms
+ ✓ tests/http.spec.ts > createHttpApi 契约 > POST /submissions 与 GET /submissions/{id} 走各自路径 1ms
+ ✓ tests/http.spec.ts > 错误处理 > 非 2xx 抛 ApiError 并带上状态码 2ms
+ ✓ tests/http.spec.ts > 错误处理 > 业务错误码优先于 http 状态码 0ms
+ ✓ tests/http.spec.ts > 错误处理 > 422 时提交同样抛出，页面可据此停留 0ms
+ ✓ tests/mock-api.spec.ts > mock 模板 > 默认场景截止时间在未来 6ms
+ ✓ tests/mock-api.spec.ts > mock 模板 > expired 场景截止时间在过去 1ms
+ ✓ tests/mock-api.spec.ts > mock 模板 > 模板覆盖 5 种必考题型（另含数字与日期） 2ms
+ ✓ tests/mock-api.spec.ts > mock 接口契约 > 按顺序记录调用流水 2ms
+ ✓ tests/mock-api.spec.ts > mock 接口契约 > PUT /draft 保留完整草稿体 1ms
+ ✓ tests/mock-api.spec.ts > mock 接口契约 > 提交后编号自增、提交记录可查、草稿清空 0ms
+ ✓ tests/mock-api.spec.ts > mock 接口契约 > reset 清空流水与草稿 1ms
+
+ Test Files  13 passed (13)
+      Tests  120 passed (120)
+   Start at  22:24:42
+   Duration  6.20s (transform 1.19s, setup 0ms, collect 2.95s, tests 170ms, environment 3ms, prepare 2.72s)
+
+EXIT=0

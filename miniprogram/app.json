@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/academy/bootcamp/apply/index",
+    "pages/academy/bootcamp/result/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0F3D3E",
+    "navigationBarTitleText": "训练营申请",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F3F6F6"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,78 @@
+.sb {
+  padding: 8rpx 0 0;
+}
+
+.sb__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.sb__current {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.sb__percent {
+  font-size: 24rpx;
+  color: #7b878b;
+}
+
+.sb__track {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.sb__node {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.sb__dot {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #e3eaea;
+  color: #8a9497;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+}
+
+.sb__node--done .sb__dot {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.sb__node--current .sb__dot {
+  background: #ffffff;
+  border: 3rpx solid #0f766e;
+  color: #0f766e;
+}
+
+.sb__node--rejected .sb__dot {
+  background: #d54941;
+  color: #ffffff;
+}
+
+.sb__label {
+  font-size: 22rpx;
+  color: #8a9497;
+}
+
+.sb__node--done .sb__label,
+.sb__node--current .sb__label {
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.sb__node--rejected .sb__label {
+  color: #d54941;
+}

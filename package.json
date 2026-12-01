@@ -1,0 +1,21 @@
+{
+  "name": "clawhunt-2039-camp-apply-form",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WeChat mini program: academy bootcamp application form with config-driven question types and draft autosave",
+  "scripts": {
+    "test": "vitest run --reporter=verbose",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "evidence": "node scripts/check-evidence.mjs",
+    "verify": "npm run typecheck && npm run test && npm run evidence"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "1.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "miniprogram-api-typings": "4.1.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

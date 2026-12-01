@@ -1,0 +1,80 @@
+{
+  "appid": "wxe31bc806057b0c24",
+  "projectname": "clawhunt-2039-camp-apply-form",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "srcMiniprogramRoot": "miniprogram/",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./miniprogram/"
+      }
+    ],
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "ignoreUploadUnusedFiles": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "apply-default",
+          "pathName": "pages/academy/bootcamp/apply/index",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "apply-partial",
+          "pathName": "pages/academy/bootcamp/apply/index",
+          "query": "devFill=partial",
+          "scene": null
+        },
+        {
+          "name": "apply-expired",
+          "pathName": "pages/academy/bootcamp/apply/index",
+          "query": "scenario=expired",
+          "scene": null
+        },
+        {
+          "name": "apply-oversize",
+          "pathName": "pages/academy/bootcamp/apply/index",
+          "query": "scenario=default&devFiles=oversize",
+          "scene": null
+        },
+        {
+          "name": "result-pending",
+          "pathName": "pages/academy/bootcamp/result/index",
+          "query": "submissionId=mock-sub-1",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {}
+}

@@ -1,0 +1,8 @@
+﻿[dev] draft storage cleared
+[page] state expired=false readonly=false fields=8 deadline=2026-12-15T10:00:00.000Z
+[draft] restore reason=empty restored=0 coerced=0 dropped=0
+[draft] saved reason=manual answered=8/8 savedAt=2026-12-01T14:15:36.983Z
+[dev] submit scheduled
+[dev] submit fired
+[submit] ok submissionId=mock-sub-1
+[result] submissionId=mock-sub-1 status=submitted

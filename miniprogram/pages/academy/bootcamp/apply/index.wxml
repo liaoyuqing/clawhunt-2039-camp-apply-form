@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero__title">{{title}}</view>
+    <view class="hero__notice">{{notice}}</view>
+    <view class="hero__meta">
+      <text class="hero__meta-label">申请截止</text>
+      <text class="hero__meta-value">{{deadlineText}}</text>
+    </view>
+    <view class="hero__countdown {{expired ? 'hero__countdown--closed' : ''}}">{{countdownText}}</view>
+  </view>
+  <view class="banner banner--closed" wx:if="{{expired}}">申请已截止</view>
+  <view class="banner banner--error" wx:if="{{loadError}}">{{loadError}}</view>
+  <view class="loading" wx:if="{{loading}}">表单加载中…</view>
+  <block wx:if="{{!loading && fields.length > 0}}">
+    <view class="summary">
+      <view class="summary__row">
+        <text class="summary__text">已填写 {{answeredText}}</text>
+        <text class="summary__percent">{{completion}}%</text>
+      </view>
+      <t-progress percentage="{{completion}}" theme="line" label="{{false}}" />
+      <view class="summary__draft">{{draftInfo}}</view>
+    </view>
+    <view class="form">
+      <question-field wx:for="{{fields}}" wx:key="id" id="{{item.anchorId}}" field="{{item}}" disabled="{{readonly}}" reject="{{rejects[item.id] || ''}}" bind:change="onFieldChange" bind:limit="onSelectLimit" bind:pick="onPickFile" bind:remove="onRemoveFile" />
+    </view>
+    <view class="submit" wx:if="{{!expired}}">
+      <view class="submit__error" wx:if="{{errorCount > 0}}">还有 {{errorCount}} 项未通过校验，已定位到第一项</view>
+      <t-button theme="primary" size="large" block loading="{{submitting}}" bind:tap="onSubmit">提交申请</t-button>
+      <view class="submit__meta">{{draftNote}} {{lastSavedText}}</view>
+    </view>
+    <view class="submit submit--closed" wx:else>
+      <view class="submit__closed-text">申请已截止，表单为只读状态</view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,99 @@
+<view class="qf {{field.error ? 'qf--error' : ''}}">
+  <view class="qf__head">
+    <text class="qf__ordinal">{{field.ordinal}}</text>
+    <text class="qf__title">{{field.title}}</text>
+    <text class="qf__req" wx:if="{{field.required}}">*</text>
+    <text class="qf__tag">{{field.typeLabel}}</text>
+  </view>
+  <view class="qf__help" wx:if="{{field.help}}">{{field.help}}</view>
+
+  <view class="qf__control" wx:if="{{field.type === 'text' || field.type === 'number'}}">
+    <t-input
+      value="{{field.text}}"
+      placeholder="{{field.placeholder}}"
+      disabled="{{disabled}}"
+      maxlength="{{field.maxLength > 0 ? field.maxLength : 200}}"
+      type="{{field.type === 'number' ? 'number' : 'text'}}"
+      borderless
+      data-id="{{field.id}}"
+      bind:change="onTextChange"
+    />
+    <view class="qf__counter" wx:if="{{field.charLimit > 0}}">{{field.charText}}</view>
+  </view>
+
+  <view class="qf__control" wx:elif="{{field.type === 'textarea'}}">
+    <t-textarea
+      value="{{field.text}}"
+      placeholder="{{field.placeholder}}"
+      disabled="{{disabled}}"
+      maxlength="{{field.maxLength}}"
+      indicator="{{false}}"
+      autosize="{{false}}"
+      data-id="{{field.id}}"
+      bind:change="onTextChange"
+    />
+    <view class="qf__counter">{{field.charText}}</view>
+  </view>
+
+  <view class="qf__control" wx:elif="{{field.type === 'single'}}">
+    <t-radio-group value="{{field.text}}" disabled="{{disabled}}" data-id="{{field.id}}" bind:change="onSingleChange">
+      <t-radio wx:for="{{field.options}}" wx:for-item="option" wx:key="value" value="{{option.value}}" label="{{option.label}}" />
+    </t-radio-group>
+  </view>
+
+  <view class="qf__control" wx:elif="{{field.type === 'multi'}}">
+    <t-checkbox-group
+      value="{{field.selections}}"
+      disabled="{{disabled}}"
+      data-id="{{field.id}}"
+      data-max="{{field.maxSelect}}"
+      bind:change="onMultiChange"
+    >
+      <t-checkbox wx:for="{{field.options}}" wx:for-item="option" wx:key="value" value="{{option.value}}" label="{{option.label}}" />
+    </t-checkbox-group>
+    <view class="qf__hint">已选 {{field.selections.length}}/{{field.maxSelect}}</view>
+  </view>
+
+  <view class="qf__control" wx:elif="{{field.type === 'date'}}">
+    <picker
+      mode="date"
+      value="{{field.text}}"
+      start="{{field.dateMin}}"
+      end="{{field.dateMax}}"
+      disabled="{{disabled}}"
+      data-id="{{field.id}}"
+      bindchange="onDateChange"
+    >
+      <view class="qf__date {{field.text ? '' : 'qf__date--empty'}}">{{field.text ? field.text : '请选择日期'}}</view>
+    </picker>
+  </view>
+
+  <view class="qf__control" wx:elif="{{field.type === 'file'}}">
+    <view class="qf__files" wx:if="{{field.files.length > 0}}">
+      <view class="qf__file" wx:for="{{field.files}}" wx:key="id">
+        <view class="qf__file-main">
+          <text class="qf__file-name">{{item.name}}</text>
+          <text class="qf__file-meta">{{item.ext}} · {{item.sizeText}}</text>
+          <view class="qf__file-progress" wx:if="{{item.status !== 'done'}}">
+            <t-progress percentage="{{item.progress}}" theme="line" />
+          </view>
+          <text class="qf__file-status qf__file-status--{{item.status}}">{{item.progressText}}</text>
+        </view>
+        <t-icon name="close" size="30rpx" color="#8a9497" data-id="{{field.id}}" data-file-id="{{item.id}}" bind:tap="onRemoveFile" />
+      </view>
+    </view>
+    <view class="qf__file-rule">支持 {{field.acceptText}}，单个 ≤ {{field.maxSizeMB}} MB，最多 {{field.maxCount}} 个</view>
+    <t-button
+      wx:if="{{!disabled && field.files.length < field.maxCount}}"
+      theme="light"
+      variant="outline"
+      size="small"
+      icon="add"
+      data-id="{{field.id}}"
+      bind:tap="onPickFile"
+    >添加附件</t-button>
+  </view>
+
+  <view class="qf__reject" wx:if="{{reject}}">{{reject}}</view>
+  <view class="qf__error" wx:if="{{field.error}}">{{field.error}}</view>
+</view>

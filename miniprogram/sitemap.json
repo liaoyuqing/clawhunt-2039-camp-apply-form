@@ -1,0 +1,4 @@
+{
+  "desc": "训练营申请页不参与微信搜索索引",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

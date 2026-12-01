@@ -1,0 +1,7 @@
+﻿[page] state expired=false readonly=false fields=8 deadline=2026-12-15T10:00:00.000Z
+[draft] restore reason=restored restored=6 coerced=0 dropped=2
+[draft] saved reason=manual answered=6/8 savedAt=2026-12-01T14:13:17.463Z
+[dev] submit scheduled
+[dev] submit fired
+[AC1] validate failed errors=2 first=q_resources
+[AC1] scroll-first-error {"targetId":"q_resources","targetTop":1061,"fromTop":0,"scrolled":true}

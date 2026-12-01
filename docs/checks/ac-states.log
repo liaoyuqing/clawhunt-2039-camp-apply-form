@@ -1,0 +1,33 @@
+# AC 状态台账：AC编号|状态项|期望值|实测值|证据文件（相对仓库根目录，行内 # 开头为注释）
+# 由微信开发者工具模拟器实测导出；日志见 docs/checks/logs，截图见 docs/checks/screenshots。
+# 解析与校验：node scripts/check-evidence.mjs（npm run evidence）。
+AC0|vitest-cases|120|120|docs/checks/test-run.log
+AC0|vitest-files|13|13|docs/checks/test-run.log
+AC0|vitest-exit|EXIT=0|EXIT=0|docs/checks/test-run.log
+AC0|typecheck-exit|EXIT=0|EXIT=0|docs/checks/typecheck.log
+AC1|screenshot-type-text|text|text|docs/checks/screenshots/01-apply-default.jpg
+AC1|screenshot-type-textarea|textarea|textarea|docs/checks/screenshots/02-apply-scroll-620.jpg
+AC1|screenshot-type-single|single|single|docs/checks/screenshots/02-apply-scroll-620.jpg
+AC1|screenshot-type-multi|multi|multi|docs/checks/screenshots/02-apply-scroll-620.jpg
+AC1|screenshot-type-file|file|file|docs/checks/screenshots/03-apply-scroll-1240.jpg
+AC1|first-error-question|q_resources|q_resources|docs/checks/logs/06-apply-submit-scroll-error.log
+AC1|scroll-target-top|1061|1061|docs/checks/logs/06-apply-submit-scroll-error.log
+AC1|scroll-from-top|0|0|docs/checks/logs/06-apply-submit-scroll-error.log
+AC1|scroll-flag|true|true|docs/checks/logs/06-apply-submit-scroll-error.log
+AC1|submit-blocked-errors|2|2|docs/checks/logs/06-apply-submit-scroll-error.log
+AC2|draft-saved-answered|6/8|6/8|docs/checks/logs/04-apply-partial-filled.log
+AC2|draft-save-reason|manual|manual|docs/checks/logs/04-apply-partial-filled.log
+AC2|restore-reason|restored|restored|docs/checks/logs/05-apply-draft-restored.log
+AC2|restore-count|6|6|docs/checks/logs/05-apply-draft-restored.log
+AC2|restore-screenshot|6/8|6/8|docs/checks/screenshots/05-apply-draft-restored.jpg
+AC3|reject-code|too_large|too_large|docs/checks/logs/07-apply-oversize-reject.log
+AC3|reject-size-bytes|26214400|26214400|docs/checks/logs/07-apply-oversize-reject.log
+AC3|attached-after-reject|0|0|docs/checks/logs/07-apply-oversize-reject.log
+AC3|reject-message|文件大小 25.0 MB，超出单个上限 20 MB|文件大小 25.0 MB，超出单个上限 20 MB|docs/checks/screenshots/07-apply-oversize-reject.jpg
+AC4|expired-flag|true|true|docs/checks/logs/08-apply-expired-readonly.log
+AC4|readonly-flag|true|true|docs/checks/logs/08-apply-expired-readonly.log
+AC4|expired-banner|申请已截止|申请已截止|docs/checks/screenshots/08-apply-expired-readonly.jpg
+AC4|submit-hidden|hidden|hidden|docs/checks/screenshots/09-apply-expired-bottom.jpg
+R1|submission-status|submitted|submitted|docs/checks/logs/10-result-after-submit.log
+R1|result-headline|已提交，等待初审|已提交，等待初审|docs/checks/screenshots/10-result-after-submit.jpg
+R1|stage-count|5|5|docs/checks/screenshots/10-result-after-submit.jpg

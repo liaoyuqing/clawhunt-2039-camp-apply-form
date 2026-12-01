@@ -1,0 +1,46 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 60rpx;
+  box-sizing: border-box;
+  background: #f3f6f6;
+}
+.hero {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 46rpx 32rpx 38rpx;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+.hero__icon {
+  margin-bottom: 16rpx;
+}
+.hero__title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #0f3d3e;
+}
+.hero__sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #7b878b;
+}
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+}
+.card__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 18rpx;
+}
+.card__text {
+  font-size: 26rpx;
+  color: #55605f;
+  line-height: 1.7;
+}
+.footer {
+  padding: 20rpx 0;
+  text-align: center;
+}

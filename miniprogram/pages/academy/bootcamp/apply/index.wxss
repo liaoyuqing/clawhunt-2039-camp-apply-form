@@ -1,0 +1,122 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 60rpx;
+  box-sizing: border-box;
+  background: #f3f6f6;
+}
+.hero {
+  background: linear-gradient(160deg, #0f3d3e 0%, #0f766e 100%);
+  border-radius: 24rpx;
+  padding: 30rpx;
+  color: #ffffff;
+  margin-bottom: 20rpx;
+}
+.hero__title {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+.hero__notice {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+}
+.hero__meta {
+  margin-top: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.hero__meta-label {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.18);
+}
+.hero__meta-value {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.hero__countdown {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #d7f3ee;
+}
+.hero__countdown--closed {
+  color: #ffd2cc;
+}
+.banner {
+  border-radius: 16rpx;
+  padding: 18rpx 24rpx;
+  font-size: 26rpx;
+  margin-bottom: 20rpx;
+}
+.banner--closed {
+  background: #fdecea;
+  color: #b3261e;
+  font-weight: 600;
+}
+.banner--error {
+  background: #fff4e5;
+  color: #a85b00;
+}
+.loading {
+  padding: 80rpx 0;
+  text-align: center;
+  color: #7b878b;
+  font-size: 26rpx;
+}
+.summary {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx 26rpx;
+  margin-bottom: 20rpx;
+}
+.summary__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+.summary__text {
+  font-size: 26rpx;
+  color: #1a1f21;
+}
+.summary__percent {
+  font-size: 24rpx;
+  color: #0f766e;
+  font-weight: 600;
+}
+.summary__draft {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #8a9497;
+}
+.form {
+  display: block;
+}
+.submit {
+  margin-top: 12rpx;
+}
+.submit__error {
+  margin-bottom: 14rpx;
+  padding: 14rpx 20rpx;
+  border-radius: 12rpx;
+  background: #fdecea;
+  color: #b3261e;
+  font-size: 24rpx;
+}
+.submit__meta {
+  margin-top: 14rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #8a9497;
+}
+.submit--closed {
+  padding: 30rpx 0;
+  text-align: center;
+}
+.submit__closed-text {
+  font-size: 26rpx;
+  color: #b3261e;
+}

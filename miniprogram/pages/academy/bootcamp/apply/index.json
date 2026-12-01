@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "训练营申请",
+  "usingComponents": {
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-progress": "tdesign-miniprogram/progress/progress",
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "question-field": "../../../../components/question-field/index"
+  }
+}

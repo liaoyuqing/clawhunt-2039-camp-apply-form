@@ -4,7 +4,9 @@ import {
   checkCounts,
   checkCoverage,
   checkEvidenceFiles,
+  checkRecording,
   countTestCases,
+  isRecordingEntry,
   parseStates,
   scanForbidden,
 } from "../scripts/evidence-lib.mjs";
@@ -64,6 +66,32 @@ describe("真实台账", () => {
   });
 });
 
+describe("checkRecording", () => {
+  it("真实录屏通过：存在、体积达标、容器头是 ftyp", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { entries } = parseStates(readFileSync(join(REPO_ROOT, "docs/checks/ac-states.log"), "utf8"));
+    const recordings = entries.filter(isRecordingEntry);
+    expect(recordings.length).toBeGreaterThanOrEqual(2);
+    const problems = recordings.flatMap((entry: { line: number; file: string }) => checkRecording(entry, REPO_ROOT));
+    expect(problems).toEqual([]);
+  });
+
+  it("录屏文件缺失时报错（反向对照）", () => {
+    const problems = checkRecording({ line: 1, file: "docs/checks/recordings/not-exist.mp4" }, REPO_ROOT);
+    expect(problems[0].reason).toContain("录屏文件不存在");
+  });
+
+  it("录屏文件过小或容器头不对时报错（反向对照）", async () => {
+    const { mkdtempSync, writeFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const dir = mkdtempSync(join(tmpdir(), "rec-"));
+    writeFileSync(join(dir, "tiny.mp4"), "not-a-video");
+    const tiny = checkRecording({ line: 2, file: "tiny.mp4" }, dir);
+    expect(tiny.some((item: { reason: string }) => item.reason.includes("录屏文件过小"))).toBe(true);
+    expect(tiny.some((item: { reason: string }) => item.reason.includes("不是 MP4 容器"))).toBe(true);
+  });
+});
+
 describe("checkCoverage", () => {
   it("缺必需状态项或缺题型截图时报错（反向对照）", () => {
     const { entries } = parseStates("AC1|x|1|1|docs/checks/test-run.log");
@@ -71,6 +99,7 @@ describe("checkCoverage", () => {
     expect(problems.some((item: { reason: string }) => item.reason.includes("缺少必需状态项"))).toBe(true);
     expect(problems.some((item: { reason: string }) => item.reason.includes("缺少题型截图证据"))).toBe(true);
     expect(problems.some((item: { reason: string }) => item.reason.includes("证据少于 2 条"))).toBe(true);
+    expect(problems.some((item: { reason: string }) => item.reason.includes("缺少录屏证据"))).toBe(true);
   });
 });
 

@@ -1,0 +1,9 @@
+# 录屏取证尝试记录（2039 AC1/AC2）
+# 格式：尝试方式|命令|结果|失败原因
+# 目标：不要求真机，只要把模拟器里「提交被拦并滚到第一处错误」「切页后草稿回填」两个流程录成视频。
+gdigrab 抓窗口区域|ffmpeg -hide_banner -loglevel error -f gdigrab -framerate 10 -offset_x 1381 -offset_y 597 -video_size 394x912 -i desktop -t 2 -c:v libx264 -preset veryfast -crf 28 -pix_fmt yuv420p probe.mp4|EXIT=-5|Capture area (1381,597),(1775,1509) extends outside window area (0,-1440),(2560,1440)：项目窗口高 912 而可用桌面下边界到 1440，窗口底部超出 69 px
+gdigrab 抓全屏（窗口移到 0,0 后）|ffmpeg -f gdigrab -framerate 10 -offset_x 0 -offset_y 0 -video_size 2560x1400 -i desktop|EXIT=0 但内容不可用|抓到的是其它前台窗口（DSH 界面、另一个项目的开发者工具窗口），不是本项目的模拟器画面，且会把无关内容录进公开仓库
+gdigrab 抓上方显示器区域|ffmpeg -f gdigrab -framerate 5 -offset_x 0 -offset_y -1400 -video_size 2560x1400 -i desktop -frames:v 1 -y g1.jpg|EXIT=0 但内容不可用|该显示器被无关的全屏应用占据，截图里没有本项目窗口
+PrintWindow(PW_RENDERFULLCONTENT) 逐帧抓窗口位图 + ffmpeg 合成|powershell record.ps1 -outDir rec1 -seconds 18 -intervalMs 250 然后 ffmpeg -framerate 4 -i frame%05d.jpg|44 帧，其中 frame00003 至 frame00032 字节完全相同（123947 字节），frame00042 为空白|windows 位图取的是 DWM 缓存表面，页面切换后不刷新；再次切换页面只得到空白重绘
+BitBlt 屏幕对应窗口矩形|powershell bitblt.ps1 -x 0 -y 0 -w 2560 -h 1400|BITBLT True|抓到桌面合成结果而非窗口内容：项目窗口不在最前，区域里是 DSH 与另一个开发者工具窗口，不可用
+最终采用：simulator_screenshot 逐帧 + ffmpeg concat 合成|wechatide -c dsh-3 simulator_screenshot --path frameNNN.jpg（每帧约 5-10 秒，含 CLI 往返）+ ffmpeg -f concat -i concat.txt -vf fps=10,pad=… -c:v libx264 -preset veryfast -crf 26|成功：rec1 70298 字节 / rec2 98055 字节，均 16 秒、440x952、h264|无（成片是帧序列按每帧 2 秒合成，不是实时屏幕录制，源帧间隔与实际时间见 EVIDENCE.md 说明）

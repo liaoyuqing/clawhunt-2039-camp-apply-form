@@ -45,8 +45,8 @@ miniprogram/
   components/stage-bar/                 5 阶段进度条
   pages/academy/bootcamp/apply/         申请表单页
   pages/academy/bootcamp/result/        结果页
-tests/                                  13 个 spec、120 个用例
-docs/checks/                            验收证据：台账、截图、控制台日志
+tests/                                  13 个 spec、123 个用例
+docs/checks/                            验收证据：台账、截图、控制台日志、录屏
 scripts/                                证据校验、控制台读取
 ```
 
@@ -54,13 +54,13 @@ scripts/                                证据校验、控制台读取
 
 ```bash
 npm install
-npm test          # vitest run：120 个用例
+npm test          # vitest run：123 个用例
 npm run typecheck # tsc --noEmit，strict
 npm run evidence  # 校验 docs/checks 台账、证据文件、用例计数、禁词
 npm run verify    # 以上三步串联
 ```
 
-`npm run evidence` 会逐条检查 `docs/checks/ac-states.log`：字段格式（`AC编号|状态项|期望值|实测值|证据文件`）、期望与实测是否一致、证据文件是否真实存在、每类题型截图是否齐备、台账里的用例数与 `tests/*.spec.ts` 实际 `it()` 数是否一致、仓库文本是否命中禁词。
+`npm run evidence` 会逐条检查 `docs/checks/ac-states.log`：字段格式（`AC编号|状态项|期望值|实测值|证据文件`）、期望与实测是否一致、证据文件是否真实存在、AC1/AC2 的 `.mp4` 录屏是否真实存在且体积合理并带 `ftyp` 容器头、每类题型截图是否齐备、台账里的用例数与 `tests/*.spec.ts` 实际 `it()` 数是否一致、仓库文本是否命中禁词。
 
 ## 在微信开发者工具里运行
 
@@ -112,12 +112,13 @@ pages/academy/bootcamp/apply/index?dev=expired,scroll:1240
 1. **台账** `docs/checks/ac-states.log` —— 每行 `AC编号|状态项|期望值|实测值|证据文件`，由 `npm run evidence` 校验。
 2. **截图** `docs/checks/screenshots/` —— 微信开发者工具模拟器实际截图（440×951 JPEG）。
 3. **控制台日志** `docs/checks/logs/` —— `get_simulator_console` 读出的原文，含 `[page]` / `[draft]` / `[AC1]` / `[AC3]` / `[submit]` 标记行。
+4. **录屏** `docs/checks/recordings/` —— AC1 首错滚动与 AC2 草稿回填两段 16 秒 mp4（模拟器逐帧截图合成，采集方式与起止画面见 `docs/checks/EVIDENCE.md`，实时抓屏失败记录见 `docs/checks/recording-attempt.log`）。
 
 | 验收标准 | 证据 | 断言要点 |
 | --- | --- | --- |
 | 5 种题型各有截图 | `screenshots/01-apply-default.jpg`（文本）、`02-apply-scroll-620.jpg`（多行文本、单选、多选）、`03-apply-scroll-1240.jpg`（数字、日期、附件）| 页面按 `field.type` 渲染出 7 种题型，5 种必考题型均可见 |
-| 必填缺失时滚动到首个错误项 | `screenshots/06-apply-submit-scroll-error.jpg`、`logs/06-apply-submit-scroll-error.log` | `errors=2 first=q_resources`；`scroll-first-error {"targetTop":1061,"fromTop":0,"scrolled":true}`；截图停在第 5 题，红框 + 「请选择「希望对接的资源（最多 3 项）」」 |
-| 填一半退出再进入草稿回填 | `screenshots/04-apply-partial-filled.jpg`、`05-apply-draft-restored.jpg`、`logs/05-apply-draft-restored.log` | 保存时 `answered=6/8`；重新进入 `reason=restored restored=6`，页面「已填写 6/8」与答案齐备 |
+| 必填缺失时滚动到首个错误项 | `recordings/rec1-scroll-first-error.mp4`、`screenshots/06-apply-submit-scroll-error.jpg`、`logs/06-apply-submit-scroll-error.log` | `errors=2 first=q_resources`；`scroll-first-error {"targetTop":1061,"fromTop":0,"scrolled":true}`；截图停在第 5 题，红框 + 「请选择「希望对接的资源（最多 3 项）」」 |
+| 填一半退出再进入草稿回填 | `recordings/rec2-draft-restore.mp4`、`screenshots/04-apply-partial-filled.jpg`、`05-apply-draft-restored.jpg`、`logs/05-apply-draft-restored.log` | 保存时 `answered=6/8`；重新进入 `reason=restored restored=6`，页面「已填写 6/8」与答案齐备 |
 | 25MB 文件提示超限且不上传 | `screenshots/07-apply-oversize-reject.jpg`、`logs/07-apply-oversize-reject.log` | `code=too_large size=26214400 message=文件大小 25.0 MB，超出单个上限 20 MB attached=0`；页面内联提示且附件列表仍为空 |
 | 截止后只读 | `screenshots/08-apply-expired-readonly.jpg`、`09-apply-expired-bottom.jpg`、`logs/08-apply-expired-readonly.log` | `expired=true readonly=true`；顶部横幅「申请已截止」，底部「申请已截止，表单为只读状态」，提交按钮不存在 |
 
@@ -142,7 +143,7 @@ node scripts/read-console.mjs --project <本目录> --pattern "draft|page|AC|sub
 
 ## 已知限制（如实说明）
 
-- 微信开发者工具模拟器**不能导出录屏**，本轮以「截图 + 控制台状态行」替代视频证据，`scroll-first-error` 的滚动目标位置与来源位置都在日志里，可核对。
+- 录屏是**模拟器逐帧截图合成**（每帧 2 秒、共 16 秒），不是实时屏幕录制：实时抓屏试过 gdigrab（抓取区域超出桌面 / 抓到无关窗口）、PrintWindow（DWM 缓存帧不刷新，连续 30 帧字节完全相同）、BitBlt（抓到桌面合成结果含无关窗口）三种方式均失败，真实命令与输出见 `docs/checks/recording-attempt.log`；成片时长不代表真实耗时，状态顺序与画面内状态栏时钟一致。
 - 模拟器内键盘输入、`chooseMessageFile` 不稳定，因此上述 `dev` 入口用于造初始状态；真实选择文件、真实输入仍走同一个 `handlePickedFiles` / `onFieldChange`。
 - 附件上传为**本地进度模拟**（`startMockUpload` 每 120ms 推进 20%），没有真实对象存储；`PUT /draft`、`POST /submissions` 默认走 mock。
 - 未接入真实后端与鉴权；错误分支（HTTP 非 2xx）只由单测覆盖 `services/http.ts`，页面侧仅做 toast 兜底。

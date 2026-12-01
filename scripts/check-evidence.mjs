@@ -6,7 +6,9 @@ import {
   checkCounts,
   checkCoverage,
   checkEvidenceFiles,
+  checkRecording,
   countTestCases,
+  isRecordingEntry,
   FORBIDDEN_DOC_WORDS,
   FORBIDDEN_WORDS,
   listTextFiles,
@@ -22,6 +24,7 @@ const counts = countTestCases(root);
 const allProblems = [
   ...problems,
   ...checkEvidenceFiles(entries, root),
+  ...entries.filter(isRecordingEntry).flatMap((entry) => checkRecording(entry, root)),
   ...checkCoverage(entries),
   ...checkCounts(entries, counts),
 ];

@@ -1,7 +1,7 @@
 # AC 状态台账：AC编号|状态项|期望值|实测值|证据文件（相对仓库根目录，行内 # 开头为注释）
 # 由微信开发者工具模拟器实测导出；日志见 docs/checks/logs，截图见 docs/checks/screenshots。
 # 解析与校验：node scripts/check-evidence.mjs（npm run evidence）。
-AC0|vitest-cases|120|120|docs/checks/test-run.log
+AC0|vitest-cases|123|123|docs/checks/test-run.log
 AC0|vitest-files|13|13|docs/checks/test-run.log
 AC0|vitest-exit|EXIT=0|EXIT=0|docs/checks/test-run.log
 AC0|typecheck-exit|EXIT=0|EXIT=0|docs/checks/typecheck.log
@@ -31,3 +31,9 @@ AC4|submit-hidden|hidden|hidden|docs/checks/screenshots/09-apply-expired-bottom.
 R1|submission-status|submitted|submitted|docs/checks/logs/10-result-after-submit.log
 R1|result-headline|已提交，等待初审|已提交，等待初审|docs/checks/screenshots/10-result-after-submit.jpg
 R1|stage-count|5|5|docs/checks/screenshots/10-result-after-submit.jpg
+AC1|recording-file|存在|存在|docs/checks/recordings/rec1-scroll-first-error.mp4
+AC1|recording-bytes|70298|70298|docs/checks/recordings/rec1-scroll-first-error.mp4
+AC1|recording-duration-s|16|16|docs/checks/recordings/rec1-scroll-first-error.mp4
+AC2|recording-file|存在|存在|docs/checks/recordings/rec2-draft-restore.mp4
+AC2|recording-bytes|98055|98055|docs/checks/recordings/rec2-draft-restore.mp4
+AC2|recording-duration-s|16|16|docs/checks/recordings/rec2-draft-restore.mp4

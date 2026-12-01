@@ -34,6 +34,36 @@ export function parseStates(text) {
   return { entries, problems };
 }
 
+export const RECORDING_MIN_BYTES = 10 * 1024;
+export const RECORDING_MAX_BYTES = 8 * 1024 * 1024;
+
+export function isRecordingEntry(entry) {
+  return entry.file.endsWith(".mp4");
+}
+
+// 录屏证据要三重校验：文件存在、体积在合理区间、容器头确实是 MP4（ftyp box）。
+export function checkRecording(entry, root) {
+  const problems = [];
+  const full = join(root, entry.file);
+  if (!existsSync(full) || !statSync(full).isFile()) {
+    problems.push({ line: entry.line, reason: "录屏文件不存在：" + entry.file });
+    return problems;
+  }
+  const size = statSync(full).size;
+  if (size < RECORDING_MIN_BYTES) {
+    problems.push({ line: entry.line, reason: "录屏文件过小：" + entry.file + " 仅 " + size + " 字节" });
+  }
+  if (size > RECORDING_MAX_BYTES) {
+    problems.push({ line: entry.line, reason: "录屏文件超过上限：" + entry.file + " " + size + " 字节" });
+  }
+  const head = readFileSync(full).subarray(0, 12);
+  const boxType = head.length >= 8 ? head.subarray(4, 8).toString("latin1") : "";
+  if (boxType !== "ftyp") {
+    problems.push({ line: entry.line, reason: "不是 MP4 容器（第 5-8 字节应为 ftyp）：" + entry.file });
+  }
+  return problems;
+}
+
 export function checkEvidenceFiles(entries, root) {
   const problems = [];
   entries.forEach((entry) => {
@@ -74,6 +104,10 @@ export function checkCoverage(entries) {
   ["AC1", "AC2", "AC3", "AC4"].forEach((ac) => {
     const count = entries.filter((entry) => entry.ac === ac).length;
     if (count < 2) problems.push({ line: 0, reason: ac + " 的证据少于 2 条，实际 " + count });
+  });
+  ["AC1", "AC2"].forEach((ac) => {
+    const hasRecording = entries.some((entry) => entry.ac === ac && isRecordingEntry(entry));
+    if (!hasRecording) problems.push({ line: 0, reason: ac + " 缺少录屏证据（.mp4）" });
   });
   return problems;
 }

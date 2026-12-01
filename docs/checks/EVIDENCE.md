@@ -6,7 +6,7 @@
 AC编号|状态项|期望值|实测值|证据文件
 ```
 
-`npm run evidence`（`scripts/check-evidence.mjs`）会校验：字段数、AC 编号、期望值与实测值是否一致、证据文件是否存在、4 条验收标准是否各有 ≥2 条证据、5 种题型截图是否齐备、台账里的用例数与 `tests/*.spec.ts` 实际 `it()` 数量是否一致、仓库文本是否命中禁词。解析与校验函数在 `scripts/evidence-lib.mjs`，本身有 13 个单测（含字段数不足、期望实测不一致、AC 编号非法、证据文件缺失、计数不一致、禁词命中等反向对照）。
+`npm run evidence`（`scripts/check-evidence.mjs`）会校验：字段数、AC 编号、期望值与实测值是否一致、证据文件是否存在、录屏是否真实存在且体积合理并带 MP4 `ftyp` 容器头、4 条验收标准是否各有 ≥2 条证据、AC1/AC2 是否有 `.mp4` 录屏、5 种题型截图是否齐备、台账里的用例数与 `tests/*.spec.ts` 实际 `it()` 数量是否一致、仓库文本是否命中禁词。解析与校验函数在 `scripts/evidence-lib.mjs`，本身有 14 个单测（含字段数不足、期望实测不一致、AC 编号非法、证据文件缺失、录屏缺失/过小/非 MP4、计数不一致、禁词命中等反向对照）。
 
 ## 截图（`screenshots/`，微信开发者工具模拟器实拍）
 
@@ -48,11 +48,22 @@ wechatide -c dsh-3 simulator_screenshot --project $p --path "docs/checks/screens
 node scripts/read-console.mjs --project $p --pattern "draft|page|AC|submit"
 ```
 
-各状态对应的 `--query` 见 README「联调入口」表。模拟器不能导出视频，故未提供录屏文件。
+各状态对应的 `--query` 见 README「联调入口」表。
+
+## 录屏（`recordings/`）
+
+两段 AC1/AC2 流程录屏，440×952、16 秒、h264（yuv420p，无音轨）：
+
+| 文件 | 字节 | 入口参数时序 | 起止画面 |
+| --- | --- | --- | --- |
+| `rec1-scroll-first-error.mp4` | 70298 | `dev=reset,fill:partial`（第 1–3 帧）→ `dev=submit`（第 4–7 帧） | 起：表单顶部，已填写 6/8、75%、答案已落值；止：页面滚动到第 5 题「希望对接的资源（最多 3 项）」，红框 + 「请选择「希望对接的资源（最多 3 项）」」，提交被拦 |
+| `rec2-draft-restore.mp4` | 98055 | `dev=reset,fill:partial` → 切到 `pages/academy/bootcamp/result/index?submissionId=mock-sub-1` → 不带参数重进 apply | 起：已填写 6/8、未发现本地草稿；中：结果页「已提交，等待初审」+ 5 阶段；止：回到 apply，「已恢复草稿：可用 6 项，兼容转换 0 项，丢弃 2 项」+ 6/8 已回填 |
+
+采集方式：微信开发者工具 `simulator_screenshot` 逐帧（原帧 440×951 JPEG，单次调用含 CLI 往返约 5–10 秒），再用 ffmpeg concat 合成（每帧 2 秒、`fps=10`、`libx264 -preset veryfast -crf 26`）。因此**成片时长 16 秒不代表真实耗时**，状态顺序与画面内状态栏时钟一致（rec1 为 23:37→23:38，rec2 为 23:39→23:40）。实时抓屏（gdigrab / PrintWindow / BitBlt）三种尝试的真实命令与失败输出见 `recording-attempt.log`。
 
 ## 单测与类型检查
 
-- `docs/checks/test-run.log`：`npx vitest run --reporter=verbose` 完整输出，末行 `EXIT=0`，13 个文件 120 个用例全绿。
+- `docs/checks/test-run.log`：`npx vitest run --reporter=verbose` 完整输出，末行 `EXIT=0`，13 个文件 123 个用例全绿。
 - `docs/checks/typecheck.log`：`npx tsc --noEmit -p tsconfig.json` 输出与 `EXIT=0`。
 
 ## 说明
